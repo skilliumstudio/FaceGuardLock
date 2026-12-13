@@ -5,7 +5,7 @@
 
 ### Offline Face Recognition Lock Screen, Anti-Spoofing, and Shoulder-Surfing Protection for Windows
 
-[Download v2.0.0](https://github.com/skilliumstudio/FaceGuardLock/releases/latest) | [Capabilities](#key-capabilities) | [Screenshots](#ui-screenshots) | [Architecture](#architecture-overview) | [Interface](#control-center-layout) | [Install](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
+[Download v2.0.4](https://github.com/skilliumstudio/FaceGuardLock/releases/latest) | [Capabilities](#key-capabilities) | [Screenshots](#ui-screenshots) | [Architecture](#architecture-overview) | [Interface](#control-center-layout) | [Install](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
 
 </div>
 
@@ -121,7 +121,7 @@
 ## Quick Start Installation
 
 ### Windows 10 / Windows 11 (x64)
-1. Download **[FaceGuardLock-v2.0-Win64-Setup.exe](https://github.com/skilliumstudio/FaceGuardLock/releases/latest/download/FaceGuardLock-v2.0-Win64-Setup.exe)** *(or download `FaceGuardLock-v2.0-Win64.zip` from the [Releases page](https://github.com/skilliumstudio/FaceGuardLock/releases/latest), extract it, and run `Install-FaceGuard.exe`)* as Administrator.
+1. Download **[FaceGuardLock-v2.0.4-Win64-Setup.exe](https://github.com/skilliumstudio/FaceGuardLock/releases/latest/download/FaceGuardLock-v2.0.4-Win64-Setup.exe)** *(or download `FaceGuardLock-v2.0.4-Win64.zip` from the [Releases page](https://github.com/skilliumstudio/FaceGuardLock/releases/latest), extract it, and run `Install-FaceGuard.exe`)* as Administrator.
    - *First-run Windows SmartScreen prompt:* Because the installer is not EV code-signed yet, click **More info -> Run anyway** if Windows prompts on first launch.
 2. Open **FaceGuard Lock Manager** from your Desktop or Start Menu:
    - Click **Fresh Enroll**, verify your Windows account password, set a FaceGuard PIN, and complete the 10-angle live camera capture.
@@ -132,12 +132,12 @@
 <details>
 <summary><strong>Verify Release Checksums (SHA-256)</strong></summary>
 
-Compare the downloaded file hash in Windows Terminal (`Get-FileHash .\FaceGuardLock-v2.0-Win64-Setup.exe -Algorithm SHA256`):
+Compare the downloaded file hash in Windows Terminal (`Get-FileHash .\FaceGuardLock-v2.0.4-Win64-Setup.exe -Algorithm SHA256`):
 
 | File | SHA-256 |
 | :--- | :--- |
-| `FaceGuardLock-v2.0-Win64-Setup.exe` | `866474f6c8617000c6bac101fc43fe5d534a9ad93c3be92c0680cb1c48f23306` |
-| `FaceGuardLock-v2.0-Win64.zip` | `aaf00eeda1fc85e93956014f559ab004c59737de0d0cb53911d3aa5240bd3ecc` |
+| `FaceGuardLock-v2.0.4-Win64-Setup.exe` | `f7da0d1e80a46b4d2082e7015f6b231342688145feb69cbc070eb3ac6c21888a` |
+| `FaceGuardLock-v2.0.4-Win64.zip` | `d5dab596a35e071d425134e3c6bce80bab87801c683d53328243d366b4c0bf1e` |
 
 </details>
 

@@ -1,5 +1,8 @@
 # Changelog - FaceGuard Lock (Skillium Studio)
 
+## v2.0.4 - Windows x64 Release
+- **Release Update (`FaceGuardLock-v2.0.4-Win64-Setup.exe` & `FaceGuardLock-v2.0.4-Win64.zip`):** Updated Windows x64 installer and archive build with automated version sync and verified package integrity.
+
 ## v2.0.0 - Windows x64 Release
 - **Single-File Installer (`FaceGuardLock-v2.0-Win64-Setup.exe`) & ZIP Option:** Standalone Windows x64 installer with built-in package verification, alongside the optional `FaceGuardLock-v2.0-Win64.zip` archive.
 - **Low-End CPU Optimization:** Adaptive threading and frame pacing matched to processor core count, plus 0% CPU usage while unlocked.
