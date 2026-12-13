@@ -5,7 +5,7 @@
 
 ### Offline Face Recognition Lock Screen, Anti-Spoofing, and Shoulder-Surfing Protection for Windows
 
-[Download v2.0.0](https://github.com/skilliumstudio/FaceGuardLock/releases/latest) | [Capabilities](#key-capabilities) | [Architecture](#architecture-overview) | [Interface](#control-center-layout) | [Install](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
+[Download v2.0.0](https://github.com/skilliumstudio/FaceGuardLock/releases/latest) | [Capabilities](#key-capabilities) | [Screenshots](#ui-screenshots) | [Architecture](#architecture-overview) | [Interface](#control-center-layout) | [Install](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
 
 </div>
 
@@ -101,6 +101,20 @@
 |  [ Hide Windows Hello ]  [ Hide Windows Password ]  [ Stealth Toggles ] |
 +-------------------------------------------------------------------------+
 ```
+
+---
+
+## UI Screenshots
+
+### FaceGuard Lock Manager Dashboard
+<p align="center">
+  <img src="assets/ui-dashboard.png" alt="FaceGuard Lock Manager Dashboard - Skillium Studio" width="680"/>
+</p>
+
+### Face IDs & Intruder Log Viewer
+<p align="center">
+  <img src="assets/ui-face-ids-and-intruders.png" alt="FaceGuard Face IDs and Intruder Viewer - Skillium Studio" width="840"/>
+</p>
 
 ---
 
