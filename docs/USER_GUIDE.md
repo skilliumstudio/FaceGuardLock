@@ -6,8 +6,8 @@ This guide covers installation, initial enrollment, camera and policy tuning, mu
 
 ## 1. Installing FaceGuard Lock
 
-1. Download **`FaceGuardLock-v2.0-Win64-Setup.exe`** from the repository **Releases** page and double-click it *(or download `FaceGuardLock-v2.0-Win64.zip`, extract all files into one folder, and run `Install-FaceGuard.exe`)*.
-2. Accept the Windows Administrator (UAC) prompt.
+1. Download **[FaceGuardLock-v2.0-Win64-Setup.exe](https://github.com/skilliumstudio/FaceGuardLock/releases/latest/download/FaceGuardLock-v2.0-Win64-Setup.exe)** *(or download `FaceGuardLock-v2.0-Win64.zip` from [Releases](https://github.com/skilliumstudio/FaceGuardLock/releases/latest), extract all files into one folder, and run `Install-FaceGuard.exe`)*.
+2. If Windows SmartScreen appears on first launch, click **More info -> Run anyway**, then accept the Administrator (UAC) prompt. *(You can verify the SHA-256 checksum listed in the main README and Release page first.)*
 3. The installer verifies package integrity automatically, sets up the background verification service and lock-screen provider, and adds a **FaceGuard Lock Manager** shortcut to your Desktop and Start Menu.
 
 > **Do not hide default Windows sign-in options right away.** Enroll your face, test live recognition, and set up at least one recovery method first.

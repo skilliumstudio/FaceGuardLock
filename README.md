@@ -5,7 +5,7 @@
 
 ### Offline Face Recognition Lock Screen, Anti-Spoofing, and Shoulder-Surfing Protection for Windows
 
-[Capabilities](#key-capabilities) | [Architecture](#architecture-overview) | [Interface](#control-center-layout) | [Install](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
+[Download v2.0.0](https://github.com/skilliumstudio/FaceGuardLock/releases/latest) | [Capabilities](#key-capabilities) | [Architecture](#architecture-overview) | [Interface](#control-center-layout) | [Install](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
 
 </div>
 
@@ -107,12 +107,25 @@
 ## Quick Start Installation
 
 ### Windows 10 / Windows 11 (x64)
-1. Download **`FaceGuardLock-v2.0-Win64-Setup.exe`** from the **Releases** section on this repository and run it as Administrator *(or extract `FaceGuardLock-v2.0-Win64.zip` and run `Install-FaceGuard.exe`)*.
+1. Download **[FaceGuardLock-v2.0-Win64-Setup.exe](https://github.com/skilliumstudio/FaceGuardLock/releases/latest/download/FaceGuardLock-v2.0-Win64-Setup.exe)** *(or download `FaceGuardLock-v2.0-Win64.zip` from the [Releases page](https://github.com/skilliumstudio/FaceGuardLock/releases/latest), extract it, and run `Install-FaceGuard.exe`)* as Administrator.
+   - *First-run Windows SmartScreen prompt:* Because the installer is not EV code-signed yet, click **More info -> Run anyway** if Windows prompts on first launch.
 2. Open **FaceGuard Lock Manager** from your Desktop or Start Menu:
    - Click **Fresh Enroll**, verify your Windows account password, set a FaceGuard PIN, and complete the 10-angle live camera capture.
    - *(Windows 11 Passwordless Microsoft Account users: disable "For improved security, only allow Windows Hello sign-in for Microsoft accounts on this device" under Windows Settings -> Accounts -> Sign-in options first.)*
    - Run **Test Camera Live (12s)** to confirm recognition and liveness checks.
    - Set an **Emergency Override Password** and/or **Trusted USB Key** before hiding built-in Windows sign-in options.
+
+<details>
+<summary><strong>Verify Release Checksums (SHA-256)</strong></summary>
+
+Compare the downloaded file hash in Windows Terminal (`Get-FileHash .\FaceGuardLock-v2.0-Win64-Setup.exe -Algorithm SHA256`):
+
+| File | SHA-256 |
+| :--- | :--- |
+| `FaceGuardLock-v2.0-Win64-Setup.exe` | `866474f6c8617000c6bac101fc43fe5d534a9ad93c3be92c0680cb1c48f23306` |
+| `FaceGuardLock-v2.0-Win64.zip` | `aaf00eeda1fc85e93956014f559ab004c59737de0d0cb53911d3aa5240bd3ecc` |
+
+</details>
 
 ### Upcoming Platforms
 Native **macOS** (`Apple Silicon & Intel`) and **Linux** releases are planned for upcoming versions. **Windows 10 / 11 (x64)** is the current production release.
