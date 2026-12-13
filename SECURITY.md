@@ -1,14 +1,13 @@
-# Security Model & Privacy Policy - Skillium Studio
+# Security & Privacy Policy - Skillium Studio
 
-## Local Biometric Data & Storage
-- **No Network Calls:** FaceGuard Lock makes no external telemetry, analytics, or cloud requests during operation.
-- **Embedding-Only Matching:** Enrollment stores normalized 512-dimensional float feature vectors inside an encrypted local vault (`C:\ProgramData\FaceGuard\vault.dat` on Windows, `/etc/faceguard/vault.dat` on macOS).
-- **Cryptography & Memory Hygiene:**
-  - PINs, recovery codes, and emergency override passwords use **PBKDF2-SHA256** (`120,000` iterations, per-secret salt, and domain separation).
-  - Sealed logon passwords use **Windows DPAPI (`CRYPTPROTECT_LOCAL_MACHINE`)** on Windows and **AES-256-CBC + HMAC-SHA256 (`CommonCrypto`)** keyed from `/etc/faceguard/master.key` on macOS.
-  - Sensitive heap and stack buffers are cleared via `SecureZeroMemory` / `memset_s`.
-- **Distribution Integrity Verification:**
-  - Release packages ship native x64 binaries verified via randomized HMAC-SHA256 manifests (`integrity.sha256`), cross-pinned executable hashes, named-pipe server path checks, and runtime anti-tamper guards. If any core file or model is modified or missing, biometric unlock halts while keeping default OS sign-in safeguards intact.
+## Local-Only Processing
+- **Zero Cloud Telemetry:** FaceGuard Lock makes no network connections, telemetry uploads, or cloud API requests during operation.
+- **No Raw Face Photos Stored for Matching:** Enrollment saves encrypted biometric feature vectors inside a restricted local vault rather than keeping raw enrollment photos on disk.
+- **Encrypted Credential Handling:** Enrolled unlock secrets and recovery keys are salted, stretched with modern key derivation, and sealed locally using OS-level hardware/system protection, with sensitive memory cleared after use.
+- **Liveness & Anti-Spoof Defense:** Infrared (IR) sensors reject standard screens natively, while physical RGB cameras evaluate live facial cues to block printed photos and video replays.
 
-## Reporting Vulnerabilities
-Please report security or integrity findings privately via GitHub Security Advisories before public disclosure.
+## Package Integrity
+- Official Windows releases verify package integrity before installation and during runtime so altered or corrupted builds cannot operate silently. Built-in Windows Safe Mode safeguards remain active so authorized owners always retain local recovery access.
+
+## Reporting Security Issues
+Please report any security, privacy, or integrity concerns privately through GitHub Security Advisories before public disclosure.

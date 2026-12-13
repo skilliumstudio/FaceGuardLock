@@ -5,126 +5,148 @@
 
 ### Offline Face Recognition Lock Screen, Anti-Spoofing, and Shoulder-Surfing Protection for Windows
 
-[Key Capabilities](#key-capabilities) | [Screenshots](#ui-screenshots) | [Installation](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
+[Capabilities](#key-capabilities) | [Architecture](#architecture-overview) | [Interface](#control-center-layout) | [Install](#quick-start-installation) | [User Guide](docs/USER_GUIDE.md) | [Security](SECURITY.md) | [FAQ](#frequently-asked-questions)
 
 </div>
 
 ---
 
-> Works with built-in laptop webcams, USB cameras, and Windows Hello Infrared (IR) sensors. Runs completely offline with 0% CPU usage while unlocked.
-
-<p align="center">
-  <img src="assets/architecture-flow.png" alt="FaceGuard Lock Verification Pipeline - Skillium Studio" width="880"/>
-</p>
-
----
+> Supports built-in laptop webcams, external USB cameras, and Windows Hello Infrared (IR) sensors. Runs completely offline with 0% CPU usage while the desktop is unlocked.
 
 ## Comparison
 
-Windows Hello rejects standard RGB webcams and does not block bystanders or phone photos on non-IR hardware. FaceGuard Lock pairs local neural face recognition with liveness verification and your PIN without network access or cloud storage.
-
 | Feature | FaceGuard Lock | Stock Windows Hello | Basic Webcam Tools |
 | :--- | :---: | :---: | :---: |
-| Standard RGB / USB Webcams | Yes | No (IR required) | Yes |
-| Hardware IR Sensor Priority | Yes | Yes | Rare |
-| Anti-Spoof Liveness Check | Yes (`MiniFASNetV2` / IR) | Hardware IR only | Often vulnerable |
-| Shoulder-Surfing Solo-Owner Mode | Yes (distance cutoff) | No | No |
-| 0% Idle CPU While Unlocked | Yes (auto CPU scaling) | Yes | Often heavy |
-| Multiple Named Face IDs | Yes | Limited | Basic |
-| Intruder Photo Capture & Log | Yes (JPEG + JSONL) | No | Rare |
-| Hardware-Bound USB Recovery Key | Yes (HMAC-SHA256) | No | No |
+| Standard RGB & USB Webcams | Yes | No (IR required) | Yes |
+| Automatic Hardware IR Priority | Yes | Yes | Rare |
+| Liveness & Anti-Spoof Detection | Yes | Hardware IR only | Often missing |
+| Solo-Owner Shoulder-Surfing Block | Yes | No | No |
+| 0% Idle CPU While Unlocked | Yes | Yes | Often heavy |
+| Multiple Named Face Profiles | Yes | Limited | Basic |
+| Blocked Attempt Photo Log | Yes | No | Rare |
+| Hardware-Bound USB Recovery | Yes | No | No |
 | One-Time Emergency Password Reveal | Yes | No | No |
+
+---
+
+## Architecture Overview
+
+```text
++-------------------------------------------------------------------------+
+|                    FACEGUARD LOCK  -  AUTHENTICATION FLOW               |
+|                        (100% Local / Zero Network Calls)                |
++-------------------------------------------------------------------------+
+
+  [ 1. SENSOR SELECT ]       [ 2. SECURITY GATES ]       [ 3. UNLOCK ]
+  +------------------+       +-------------------+       +---------------+
+  | IR Camera (1st)  | ----> | Liveness Check    | ----> | PIN + Face ID |
+  | RGB / USB Cam    |       | Anti-Spoof Filter |       | Local Vault   |
+  | Virtual Cam Skip |       | Solo Bystander    |       | OS Sign-In    |
+  +------------------+       +-------------------+       +---------------+
+           |                           |                         |
+           | Camera Offline / Dark     | Spoof / Stranger        | Valid
+           v                           v                         v
+  +------------------+       +-------------------+       +---------------+
+  | Trusted USB Key  |       | Access Blocked +  |       | Desktop Open  |
+  | Emergency Pass   |       | Snapshot Archived |       | (0% Idle CPU) |
+  +------------------+       +-------------------+       +---------------+
+```
 
 ---
 
 ## Key Capabilities
 
-### 1. Anti-Spoofing & 512-D Identity Verification
-- **Multi-Stage Recognition:** Uses YuNet 5-point landmarks, Umeyama 2D alignment, and ArcFace ResNet-50 (512-dimensional embeddings).
-- **Hardware IR Priority + RGB Liveness:** Prefers near-infrared sensors natively when available (immune to screen/print replays). On standard RGB cameras, `MiniFASNetV2` liveness checks run alongside every face match.
-- **Verified Hold & Auto-Learning:** Configure live-only (`0s`) or held (`2s-8s`) verification while typing your PIN. Optional anchor-guarded auto-learning records lighting and appearance variations after authenticated PIN unlocks with no runtime overhead during scanning.
+### 1. Biometric Face + PIN Defense
+- **Infrared Priority + RGB Support:** Automatically selects hardware Infrared (IR) cameras when available, or uses standard RGB webcams with neural liveness detection to reject photos, printed images, and phone screen replays.
+- **Verified Hold & Auto-Learning:** Configure instant live verification (`0s`) or a brief hold window (`2s-8s`) so looking down to type your PIN stays verified. Optional adaptive learning updates enrolled looks after verified PIN unlocks without adding scan delay.
+- **Low-End Hardware Friendly:** Camera remains closed while unlocked (`0%` CPU). Verification pacing adapts automatically to your processor core count.
 
-### 2. Strict Solo-Owner Mode
-- **Multi-Face Allowed:** Other people can appear in frame as long as an enabled Face ID matches.
-- **Strict Solo-Owner:** Rejects unlock when another nearby person is detected (`MULTI_FACE_BLOCKED`), with configurable background cutoffs (`Strict 7%/22%`, `Balanced 11%/28%`, `Relaxed 15%/36%`) to ignore distant bystanders.
+### 2. Strict Solo-Owner Mode (Shoulder-Surfing Protection)
+- **Multi-Face Allowed:** Anyone can appear in frame as long as an authorized Face ID matches.
+- **Strict Solo-Owner:** Rejects unlock whenever another nearby person appears beside you, with adjustable distance presets (**Strict**, **Balanced**, **Relaxed**) so people far across the room do not trigger false locks.
 
 ### 3. Multiple Named Face IDs
-- Add and manage separate profiles (for example: *Owner (Main)*, *Glasses*, *Night Low-Light*, or additional authorized users).
-- Enable, disable, rename, or remove individual profiles inside **FaceGuard Lock Manager**.
+- Maintain separate profiles for different appearances or users (for example: *Owner (Main)*, *Glasses*, *Low-Light*, or *Secondary User*).
+- Enable, disable, rename, or remove profiles anytime inside **FaceGuard Lock Manager**.
 
 ### 4. Camera Selection & Virtual Camera Filtering
-- Auto mode prioritizes Windows Hello IR hardware first, then physical RGB webcams.
-- Software virtual cameras (OBS Virtual Camera, Snap Camera, DroidCam, NVIDIA Broadcast, Iriun) are skipped in Auto mode and remain selectable via manual override.
+- Auto mode prefers hardware IR sensors first, falls back to physical RGB cameras, and skips virtual software webcams (OBS Virtual Camera, Snap Camera, DroidCam, NVIDIA Broadcast, Iriun).
+- Manual override lets you pick any connected camera directly.
 
-### 5. Intruder Logs, Custom Tile Status, and Recovery
-- **Minimal Lock Screen UI:** Displays a standard `"Enter password"` tile with independent Hide/Show toggles (plus **Hide All**) for verified notices, camera state, scanning prompts, profile names, hold timers, failure reasons, and USB notices.
-- **Intruder Capture:** Saves JPEG snapshots and structured metadata (timestamp, block reason, similarity, spoof score) locally when blocked.
-- **Emergency Recovery:**
-  - **Emergency Override Password:** Temporarily reveals the native Windows password option for one login, then restores your previous hide settings automatically.
-  - **Trusted USB Recovery Key:** Binds a physical USB drive (hardware bus check + Volume Serial + HMAC-SHA256) for camera-free unlock.
-- **Anti-Lockout Safeguards:** Windows Safe Mode bypasses credential filtering automatically, and built-in sign-in options stay visible unless `FaceGuardService` is running with an enrolled vault.
+### 5. Minimal Lock UI, Attempt Snapshots & Offline Recovery
+- **Minimal Sign-In Tile & Stealth Controls:** Uses a standard `"Enter password"` lock-screen tile and lets you individually hide or show every live status item (`Owner verified`, `Camera active`, prompt text, profile name, mode tags, failure alerts, and USB notices) or hide all status lines with **Hide All**.
+- **Blocked Attempt Logs:** Archives local snapshots and timestamps whenever a spoof, unrecognized person, or solo-mode violation is blocked.
+- **Dual Recovery Safeguards:**
+  - **Emergency Override Password:** Temporarily reveals the native Windows password option for one sign-in and automatically restores your hide policy afterward.
+  - **Trusted USB Key:** Cryptographically binds a physical USB drive for camera-free emergency unlock in complete darkness or if hardware fails.
 
 ---
 
-## UI Screenshots
+## Control Center Layout
 
-### FaceGuard Lock Manager Dashboard
-<p align="center">
-  <img src="assets/ui-dashboard.png" alt="FaceGuard Lock Manager Dashboard UI - Skillium Studio" width="680"/>
-</p>
-
-### Face IDs & Intruder Log Viewer
-<p align="center">
-  <img src="assets/ui-face-ids-and-intruders.png" alt="FaceGuard Face IDs and Intruder Viewer UI - Skillium Studio" width="840"/>
-</p>
+```text
++-------------------------------------------------------------------------+
+|  FACEGUARD LOCK MANAGER                         by Skillium Studio      |
++-------------------------------------------------------------------------+
+|  STATUS     : Service Running  |  Active Camera  |  Sign-In Mode        |
+|  POLICY     : Multi-Face Allowed  /  Strict Solo-Owner Only             |
+|  PRESETS    : Bystander Cutoff (Strict / Balanced / Relaxed)            |
+|               Accuracy Strictness (Low-Light / Balanced / High / Strict)|
+|  HOLD & AI  : Verified Hold (0s - 8s)  |  Auto-Learn Face ID            |
+|  CAMERA     : Auto IR-First  /  Auto RGB  /  Manual Device Selector     |
++-------------------------------------------------------------------------+
+|  PROFILES, RECOVERY & LOCK SCREEN VISIBILITY                            |
+|  [ Fresh Enroll / Re-Enroll ]   [ Manage Face IDs (Add/Name/Delete) ]   |
+|  [ Test Camera Live (12s) ]     [ Setup Trusted USB ]  [ Emergency Pwd ]|
+|  [ Hide Windows Hello ]  [ Hide Windows Password ]  [ Stealth Toggles ] |
++-------------------------------------------------------------------------+
+```
 
 ---
 
 ## Quick Start Installation
 
 ### Windows 10 / Windows 11 (x64)
-1. **Single-File Installer:** Download **`FaceGuardLock-v2.0-Win64-Setup.exe`** from the **Releases** page and run it as Administrator.
-   - Verifies every executable, DLL, and ONNX model against the bundled HMAC-SHA256 manifest before installation.
-   *(Alternative: extract `FaceGuardLock-v2.0-Win64.zip` and run `Install-FaceGuard.exe`.)*
-2. Open **FaceGuard Lock Manager** from the Desktop or Start Menu:
-   - Click **Fresh Enroll**, enter your Windows/Microsoft Account password (sealed locally with DPAPI + PBKDF2-SHA256), set a FaceGuard PIN, and capture 10 face samples.
-   - *(Windows 11 Passwordless Microsoft Accounts: disable "For improved security, only allow Windows Hello sign-in for Microsoft accounts on this device" under Windows Settings -> Accounts -> Sign-in options first.)*
-   - Run **Test Camera Live (12s)** to confirm recognition and liveness scoring.
-   - Configure an **Emergency Override Password** and/or **Trusted USB Recovery Key** before hiding Windows sign-in options.
+1. Download **`FaceGuardLock-v2.0-Win64-Setup.exe`** from the **Releases** section on this repository and run it as Administrator *(or extract `FaceGuardLock-v2.0-Win64.zip` and run `Install-FaceGuard.exe`)*.
+2. Open **FaceGuard Lock Manager** from your Desktop or Start Menu:
+   - Click **Fresh Enroll**, verify your Windows account password, set a FaceGuard PIN, and complete the 10-angle live camera capture.
+   - *(Windows 11 Passwordless Microsoft Account users: disable "For improved security, only allow Windows Hello sign-in for Microsoft accounts on this device" under Windows Settings -> Accounts -> Sign-in options first.)*
+   - Run **Test Camera Live (12s)** to confirm recognition and liveness checks.
+   - Set an **Emergency Override Password** and/or **Trusted USB Key** before hiding built-in Windows sign-in options.
 
-### macOS & Linux
-Native **macOS** (`Apple Silicon & Intel`) and **Linux** installers are planned for upcoming releases. **Windows 10 / 11 (x64)** is the current production release.
+### Upcoming Platforms
+Native **macOS** (`Apple Silicon & Intel`) and **Linux** releases are planned for upcoming versions. **Windows 10 / 11 (x64)** is the current production release.
 
-See the **[User Guide](docs/USER_GUIDE.md)** for detailed configuration options.
+Read the full **[User Guide](docs/USER_GUIDE.md)** for step-by-step setup and troubleshooting.
 
 ---
 
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Does FaceGuard Lock slow down low-end laptops?</strong></summary>
+<summary><strong>Does FaceGuard Lock slow down low-end or budget laptops?</strong></summary>
 
-No. When unlocked, the camera remains off and the background service uses 0% CPU. During lock-screen verification, ONNX Runtime thread count and frame pacing scale to your CPU core count.
+No. When unlocked, the camera is closed and CPU usage stays at 0%. During active lock-screen scanning, processing threads and frame intervals adapt automatically to your CPU core count.
 </details>
 
 <details>
-<summary><strong>Does it send camera frames or face data over the network?</strong></summary>
+<summary><strong>Does it upload camera frames or face templates to the cloud?</strong></summary>
 
-Never. All model inference (`YuNet`, `ArcFace ResNet-50`, `MiniFASNetV2`), credential sealing, and intruder snapshots stay local on your PC.
+Never. All biometric matching, credential sealing, and blocked-attempt snapshots stay strictly local on your machine with no external telemetry.
 </details>
 
 <details>
-<summary><strong>Can a photo or phone screen unlock my PC?</strong></summary>
+<summary><strong>Can someone hold up a photo or phone video to unlock my PC?</strong></summary>
 
-On RGB webcams, `MiniFASNetV2` checks for replay/print artifacts (`SPOOF_SUSPECTED`) and saves an intruder snapshot on failure. On Windows Hello IR sensors, near-infrared optics reject standard displays. Your PIN is always required alongside your face.
+No. Physical RGB cameras run liveness anti-spoof checks to block screens and prints, and Infrared (IR) sensors reject standard flat displays natively. Your FaceGuard PIN is always required together with live face verification.
 </details>
 
 <details>
-<summary><strong>What if my camera fails or I am in complete darkness without IR?</strong></summary>
+<summary><strong>What if my camera breaks or I am in complete darkness without IR?</strong></summary>
 
-1. Plug in your **Trusted USB Recovery Key** and enter your recovery code.
-2. Enter your **Emergency Override Password** to restore the native Windows password tile for that login.
-3. Boot into **Windows Safe Mode**, which disables custom filtering.
+1. Plug in your paired **Trusted USB Key** and enter your recovery code.
+2. Or enter your **Emergency Override Password** to reveal the native Windows password option for that unlock.
+3. As a last resort, Windows Safe Mode bypasses third-party lock-screen filters so you can sign in with your Windows password.
 </details>
 
 ---
